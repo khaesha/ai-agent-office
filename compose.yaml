@@ -1,0 +1,14 @@
+services:
+  office:
+    build: .
+    ports:
+      - "127.0.0.1:${OFFICE_PORT:-4173}:4173"
+    environment:
+      OFFICE_TOKEN: "${OFFICE_TOKEN:-}"
+      OFFICE_STALE_MINUTES: "${OFFICE_STALE_MINUTES:-30}"
+    volumes:
+      - office-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  office-data:

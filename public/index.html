@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172723">
+  <title>AI Agency Office</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Office navigation">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">▥</span><div><strong>Agency Office</strong><span>AI workspace</span></div></div>
+      <div class="sidebar-heading"><h2>Building</h2><span id="floor-count" class="count">0</span></div>
+      <button type="button" id="show-building" class="nav-button overview" aria-pressed="true"><span class="nav-icon" aria-hidden="true">▦</span><span>All floors</span><span class="nav-arrow" aria-hidden="true">↗</span></button>
+      <div id="floor-list" class="floor-list" aria-label="Project floors"></div>
+      <div class="sidebar-bottom"><button type="button" class="connect-button" data-connect><span aria-hidden="true">+</span> Connect project</button></div>
+    </aside>
+
+    <main id="workspace" class="workspace" tabindex="-1">
+      <header class="topline"><div class="crumb"><span>Workspace</span><span aria-hidden="true">/</span><strong id="breadcrumb">Building overview</strong></div><div id="connection" class="connection" data-state="demo" role="status"><i></i><span>Demo mode</span></div></header>
+      <div class="body-grid">
+        <section class="visual" aria-labelledby="view-title">
+          <div class="view-head">
+            <div><p id="view-label" class="eyebrow">BUILDING OVERVIEW</p><h1 id="view-title">The office</h1><p id="view-description" class="description">See every project and its agents in one building.</p></div>
+            <div class="stats"><div><strong id="stat-floors">0</strong><span>Floors</span></div><div><strong id="stat-agents">0</strong><span>Agents</span></div><div><strong id="stat-working">0</strong><span>Working</span></div></div>
+          </div>
+          <div class="stage" id="stage">
+            <canvas id="office-canvas" aria-label="Interactive 3D project office" role="img">Use the floor list and team panel to explore the office.</canvas>
+            <div class="stage-tag"><span aria-hidden="true">◇</span><span id="stage-mode">BUILDING VIEW</span></div>
+            <div id="empty-office" class="empty-office" hidden><h2>Your first floor is ready to build</h2><p>Register a project via MCP to see it here.</p><button type="button" class="primary" data-connect>Connect project</button></div>
+            <div class="scene-tools" aria-label="3D view controls">
+              <button type="button" id="motion" aria-label="Pause animation" title="Pause animation">Ⅱ</button>
+              <button type="button" id="rotate-left" aria-label="Rotate left" title="Rotate left">↶</button>
+              <button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+              <button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+              <button type="button" id="reset" aria-label="Reset view" title="Reset view">⌂</button>
+            </div>
+          </div>
+          <div class="stage-footer"><span><b class="dot working"></b> Working</span><span><b class="dot idle"></b> Idle</span><span class="stage-hint">Drag to rotate · Select a floor to explore</span></div>
+        </section>
+        <aside class="detail" aria-label="Office activity">
+          <section class="detail-section team-section" aria-labelledby="team-title">
+            <div class="panel-title"><div><p class="eyebrow">PEOPLE</p><h2 id="team-title">Agents</h2></div><span id="team-count" class="panel-count">0</span></div>
+            <div id="team-list" class="team-list"></div>
+          </section>
+          <section class="detail-section" aria-labelledby="activity-title">
+            <div class="panel-title"><div><p class="eyebrow">TIMELINE</p><h2 id="activity-title">Activity</h2></div></div>
+            <ol id="activity-list" class="activity-list"></ol>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <dialog id="connect-dialog" aria-labelledby="connect-title">
+    <div class="dialog-title"><div><p class="eyebrow">MCP SETUP</p><h2 id="connect-title">Connect a project</h2></div><button type="button" id="close-dialog" class="icon-button" aria-label="Close setup">×</button></div>
+    <ol class="setup-steps">
+      <li>Start the Office with <code>OFFICE_TOKEN</code> set.</li>
+      <li>Add this Streamable HTTP URL to your MCP client and pass the token as a Bearer credential.</li>
+    </ol>
+    <div class="endpoint"><code id="endpoint"></code><button type="button" id="copy-url">Copy</button></div>
+    <p id="copy-status" role="status"></p>
+    <p>Use <code>office_register_project</code> with a unique project ID to create a floor. Your workflow can then publish agent status with <code>office_report_agent_status</code>.</p>
+    <button type="button" class="primary" id="toggle-demo">View live office</button>
+  </dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
